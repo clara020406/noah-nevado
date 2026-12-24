@@ -1,0 +1,221 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #F9EBEE;
+  /* Degradado rosa pastel editorial con un punto de luz crema en el centro */
+  background-image:
+    radial-gradient(circle at 50% 35%, #FDF7F8 0%, #F9EBEE 55%, #F2DCE1 100%);
+  color: #2B1E22;
+  margin: 0;
+  padding: 45px 20px;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Contenedor de estrellas decorativas */
+.sparkles-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  fill: none;
+  stroke: #B88B97;
+  stroke-width: 1.2;
+  opacity: 0.65;
+  animation: twinkle 4.5s ease-in-out infinite;
+}
+
+.s1 { width: 22px; top: 12%; left: 14%; animation-delay: 0s; }
+.s2 { width: 15px; top: 24%; right: 16%; fill: #E6C5CE; stroke: none; animation-delay: 1.2s; }
+.s3 { width: 26px; bottom: 18%; left: 10%; animation-delay: 2.1s; }
+.s4 { width: 18px; bottom: 14%; right: 12%; fill: #DFB7C2; stroke: none; animation-delay: 0.7s; }
+.s5 { width: 13px; top: 48%; left: 6%; animation-delay: 3s; }
+.s6 { width: 20px; top: 45%; right: 7%; animation-delay: 1.8s; }
+
+@keyframes twinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.18) rotate(8deg); opacity: 0.9; }
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  color: #5C434A;
+  margin-bottom: -14px;
+}
+
+.title-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.title-star {
+  width: 24px;
+  height: 24px;
+  fill: #C996A4;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.title-star.left {
+  transform: translateY(-6px) rotate(-10deg);
+}
+
+.title-star.right {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #9E6E7B;
+  stroke-width: 1.4;
+  transform: translateY(8px) rotate(12deg);
+}
+
+h1 {
+  font-family: 'Pinyon Script', cursive;
+  font-weight: 400;
+  font-size: 88px;
+  line-height: 1.1;
+  color: #2A1B1F;
+  margin: 0;
+}
+
+.hint {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: #7D5E67;
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+#wrapper {
+  perspective: 2500px;
+  -webkit-perspective: 2500px;
+  width: 800px;
+  max-width: 100%;
+  margin: 120px auto 0 auto;
+  perspective-origin: 50% 150px;
+  -webkit-perspective-origin: 50% 150px;
+  position: relative;
+  z-index: 1;
+}
+
+#image:hover {
+  animation-play-state: paused;
+  -webkit-animation-play-state: paused;
+}
+
+@keyframes spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-360deg); }
+}
+
+@-webkit-keyframes spin {
+  from { -webkit-transform: rotateY(0deg); }
+  to { -webkit-transform: rotateY(-360deg); }
+}
+
+#image {
+  margin: 0 auto;
+  height: 300px;
+  width: 400px;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  animation: spin 55s infinite linear;
+  -webkit-animation: spin 55s infinite linear;
+}
+
+/* Marcos estilo fotografía editorial / polaroid suave */
+.image {
+  position: absolute;
+  height: 300px;
+  width: 400px;
+  border-radius: 14px;
+  background-color: #FFFDFD;
+  padding: 9px;
+  box-shadow: 0 14px 32px rgba(92, 53, 64, 0.12);
+  border: 1px solid rgba(184, 139, 151, 0.35);
+  overflow: hidden;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  border-radius: 8px;
+  display: block;
+}
+
+/* Posiciones del carrusel 3D (escritorio) */
+#image > .i1 { transform: rotateY(0deg) translateZ(485px); }
+#image > .i2 { transform: rotateY(45deg) translateZ(485px); }
+#image > .i3 { transform: rotateY(90deg) translateZ(485px); }
+#image > .i4 { transform: rotateY(135deg) translateZ(485px); }
+#image > .i5 { transform: rotateY(180deg) translateZ(485px); }
+#image > .i6 { transform: rotateY(225deg) translateZ(485px); }
+#image > .i7 { transform: rotateY(270deg) translateZ(485px); }
+#image > .i8 { transform: rotateY(315deg) translateZ(485px); }
+
+/* Encuadre por imagen (aplicado en escritorio y móvil) */
+#image > .i1 img { object-position: 50% 35%; }
+#image > .i2 img { object-position: 50% 85%; }
+#image > .i4 img { object-position: 50% 78%; }
+#image > .i6 img { object-position: 50% 52%; }
+#image > .i8 img { object-position: 50% 40%; }
+
+/* Adaptación para iPhone 13 / pantallas ≤ 600px */
+@media (max-width: 600px) {
+  body {
+    padding: 28px 14px;
+  }
+
+  .subtitle {
+    font-size: 19px;
+    margin-bottom: -6px;
+  }
+
+  h1 {
+    font-size: 54px;
+  }
+
+  #wrapper {
+    width: 100%;
+    margin-top: 70px;
+    perspective: 1100px;
+    -webkit-perspective: 1100px;
+  }
+
+  #image,
+  .image {
+    width: 210px;
+    height: 165px;
+  }
+
+  #image > .i1 { transform: rotateY(0deg) translateZ(265px); }
+  #image > .i2 { transform: rotateY(45deg) translateZ(265px); }
+  #image > .i3 { transform: rotateY(90deg) translateZ(265px); }
+  #image > .i4 { transform: rotateY(135deg) translateZ(265px); }
+  #image > .i5 { transform: rotateY(180deg) translateZ(265px); }
+  #image > .i6 { transform: rotateY(225deg) translateZ(265px); }
+  #image > .i7 { transform: rotateY(270deg) translateZ(265px); }
+  #image > .i8 { transform: rotateY(315deg) translateZ(265px); }
+}
