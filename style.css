@@ -4,15 +4,20 @@
 
 body {
   background-color: #F9EBEE;
-  /* Degradado rosa pastel editorial con un punto de luz crema en el centro */
   background-image:
-    radial-gradient(circle at 50% 35%, #FDF7F8 0%, #F9EBEE 55%, #F2DCE1 100%);
+    radial-gradient(circle at 50% 45%, #FDF7F8 0%, #F9EBEE 55%, #F2DCE1 100%);
   color: #2B1E22;
   margin: 0;
-  padding: 45px 20px;
+  padding: 24px 20px;
   overflow-x: hidden;
   min-height: 100vh;
+  min-height: 100svh;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
 }
 
 /* Contenedor de estrellas decorativas */
@@ -46,7 +51,7 @@ body {
 
 .gallery-header {
   text-align: center;
-  margin-bottom: 10px;
+  margin-bottom: 0;
   position: relative;
   z-index: 2;
 }
@@ -97,21 +102,12 @@ h1 {
   margin: 0;
 }
 
-.hint {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 16px;
-  font-style: italic;
-  color: #7D5E67;
-  margin-top: 8px;
-  letter-spacing: 0.02em;
-}
-
 #wrapper {
   perspective: 2500px;
   -webkit-perspective: 2500px;
   width: 800px;
   max-width: 100%;
-  margin: 120px auto 0 auto;
+  margin: 0 auto;
   perspective-origin: 50% 150px;
   -webkit-perspective-origin: 50% 150px;
   position: relative;
@@ -182,10 +178,11 @@ h1 {
 #image > .i6 img { object-position: 50% 52%; }
 #image > .i8 img { object-position: 50% 40%; }
 
-/* Adaptación para iPhone 13 / pantallas ≤ 600px */
+/* Adaptación para iPhone 13 / pantallas <= 600px */
 @media (max-width: 600px) {
   body {
-    padding: 28px 14px;
+    padding: 24px 14px;
+    gap: 28px;
   }
 
   .subtitle {
@@ -199,7 +196,7 @@ h1 {
 
   #wrapper {
     width: 100%;
-    margin-top: 70px;
+    margin-top: 0;
     perspective: 1100px;
     -webkit-perspective: 1100px;
   }
