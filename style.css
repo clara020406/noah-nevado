@@ -20,7 +20,6 @@ body {
   gap: 56px;
 }
 
-/* Contenedor de estrellas decorativas */
 .sparkles-bg {
   position: fixed;
   inset: 0;
@@ -139,7 +138,6 @@ h1 {
   -webkit-animation: spin 55s infinite linear;
 }
 
-/* Marcos estilo fotografía editorial / polaroid suave */
 .image {
   position: absolute;
   height: 300px;
@@ -161,7 +159,6 @@ h1 {
   display: block;
 }
 
-/* Posiciones del carrusel 3D (escritorio) */
 #image > .i1 { transform: rotateY(0deg) translateZ(485px); }
 #image > .i2 { transform: rotateY(45deg) translateZ(485px); }
 #image > .i3 { transform: rotateY(90deg) translateZ(485px); }
@@ -171,19 +168,21 @@ h1 {
 #image > .i7 { transform: rotateY(270deg) translateZ(485px); }
 #image > .i8 { transform: rotateY(315deg) translateZ(485px); }
 
-/* Encuadre por imagen (aplicado en escritorio y móvil) */
 #image > .i1 img { object-position: 50% 35%; }
 #image > .i2 img { object-position: 50% 85%; }
 #image > .i4 img { object-position: 50% 78%; }
 #image > .i6 img { object-position: 50% 52%; }
 #image > .i8 img { object-position: 50% 40%; }
 
-/* Adaptación para iPhone 13 / pantallas <= 600px */
 @media (max-width: 600px) {
   body {
-    padding: 28px 14px;
+    padding: 36px 14px;
     justify-content: center;
-    gap: 68px;
+    gap: 125px;
+  }
+
+  .gallery-header {
+    margin-bottom: 24px;
   }
 
   .subtitle {
@@ -197,7 +196,7 @@ h1 {
 
   #wrapper {
     width: 100%;
-    margin: 28px auto 0 auto;
+    margin: 0 auto;
     perspective: 1100px;
     -webkit-perspective: 1100px;
     perspective-origin: 50% 50%;
