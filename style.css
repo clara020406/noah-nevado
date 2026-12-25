@@ -176,13 +176,13 @@ h1 {
 
 @media (max-width: 600px) {
   body {
-    padding: 36px 14px;
+    padding: 32px 14px;
     justify-content: center;
-    gap: 125px;
+    gap: 24px;
   }
 
   .gallery-header {
-    margin-bottom: 24px;
+    transform: translateY(-48px);
   }
 
   .subtitle {
@@ -196,7 +196,7 @@ h1 {
 
   #wrapper {
     width: 100%;
-    margin: 0 auto;
+    margin: 56px auto 0 auto;
     perspective: 1100px;
     -webkit-perspective: 1100px;
     perspective-origin: 50% 50%;
