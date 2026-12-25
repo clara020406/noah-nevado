@@ -182,7 +182,7 @@ h1 {
   }
 
   .gallery-header {
-    transform: translateY(-48px);
+    transform: translateY(-20px);
   }
 
   .subtitle {
@@ -196,7 +196,7 @@ h1 {
 
   #wrapper {
     width: 100%;
-    margin: 56px auto 0 auto;
+    margin: 18px auto 0 auto;
     perspective: 1100px;
     -webkit-perspective: 1100px;
     perspective-origin: 50% 50%;
